@@ -38,9 +38,9 @@ The node image and the OS API image hold a copy of the library. A change shows o
 
 The tabs are DATASET, TIME, AMPLITUDE, MATH and SETUP. Long tabs continue on more pages.
 
-![The 54641D panel template, drawn by the Touch Panel runner from its BIM part. No unit is connected.](../%F0%9F%93%B8Shots/panel-54641D.png)
+![The 54641D panel template, drawn by the Touch Panel runner from its BIM part. The picture has no connected unit.](../%F0%9F%93%B8Shots/panel-54641D.png)
 
-*The 54641D panel template, drawn by the Touch Panel runner from its BIM part. No unit is connected.*
+*The 54641D panel template, drawn by the Touch Panel runner from its BIM part. The picture has no connected unit.*
 
 ![Also a template with no unit: the AMPLITUDE tab of the 54641D panel.](../%F0%9F%93%B8Shots/panel-54641D-amplitude.png)
 
