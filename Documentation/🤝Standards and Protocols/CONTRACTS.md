@@ -130,3 +130,76 @@ At the time of this page it reports these files as different from BIM: `54641D/5
 - SCPI-99: header paths, short forms and the `;` path rule (`_komand/scpi_paths.py`).
 - IEEE 488.2: common commands such as `*IDN?`; `*IDN?` goes last in a stacked message.
 - VISA resource strings for LAN, GPIB, USB and serial.
+
+## Model folders
+
+A model is a folder that holds `<Model>.gui`. This family has 33. Every folder has `<Model>.gui` and `<Model>.api.json`; the table lists the other files.
+
+| Model | Other files |
+|---|---|
+| `54641D` | `54641D.komand`, `54641D.qualified.json`, `54641D.scpi.json`, `SOURCES.md`, `commands_tree.md` |
+| `DS1104Z` | `DS1104Z.komand`, `DS1104Z.scpi.json`, `SOURCES.md`, `commands_tree.md` |
+
+`<Model>.scpi.json` is the SCPI tree of the model (`_komand/schemas/scpi.schema.json`, checked by `_komand/scpi_paths.py`). Keys used here: `manual`, `model`, `optional`, `roots`, `spellings`, `unresolved`.
+
+## Argument and reply vocabulary of the command tables
+
+- `arg` / `args` keys: `default`, `kind`, `max`, `min`, `unit`, `values`.
+- argument `kind` values: `block`, `bool`, `enum`, `integer`, `none`, `numeric`, `string`, `unknown`.
+- `returns` keys: `count`, `fields`, `separator`, `type`, `unit`; `returns.type` values: `AARD`, `BLOCK`, `BOOL`, `CRD`, `ERROR`, `NR1`, `NR3`.
+- `utopia` marks (the `UTOPIA` stacked read, `_komand/generate_device_apis.py:450`): `54641D` `measure_1`, `54641D` `measure_2`.
+
+## Panel field contract
+
+Keys and values that the files in `gui/` carry, with the line of the first use in that file. The reader column names one place in the code that uses the key.
+
+### `gui/Oscilloscope.cad.json` (836 lines)
+
+- Widget `type`: `OcaBin` :3, `OcaTable` :12.
+- Bus topics: `APK.audio/Gui/CaptureDrawing/Oscilloscope/groups` :170 (and 4 more under `APK.audio/Gui/CaptureDrawing/Oscilloscope/`); `APK.audio/System/CapturePoints/Oscilloscope/<serial>/<terminal>` :128 (and 8 more under `APK.audio/System/CapturePoints/Oscilloscope/`).
+
+### `gui/Oscilloscope.json` (3555 lines)
+
+- Widget `type`: `DynamicGraph` :29, `OcaBin` :3, `OcaBlock` :15, `OcaSeparator` :3478, `SelectorSwitch` :2578, `_GuiAcquireLoop` :156, `_GuiActuator` :103, `_GuiButtonToggle` :791, `_GuiButtonToggler` :791, `_GuiDropDownOption` :2868, `_GuiKnob` :1705, `_TextInput` :3533, `_TrapezoidButtonToggler` :1938, `_Value` :623.
+- `komand_type`: `do` :17, `nab` :146, `set` :267.
+- `sub_path`: `Oscilloscope` :148.
+- `command`: `Auto_Scale` :217, `Force_Trigger` :494, `Read_IDN` :3490, `Reset_Device` :3338, `Run` :291, `Set_Channel_Offset` :2436, `Set_Channel_Scale` :2372, `Set_Display` :2030, `Set_Edge_Source` :2621, `Set_Math_Display` :2860, `Set_Math_Offset` :3134, `Set_Math_Operator` :3006, `Set_Math_Scale` :3070, `Set_System_Beeper` :3471, `Set_Timebase_Delay` :1761, `Set_Timebase_Scale` :1697, `Set_Trigger_Level` :2570, `Set_Trigger_Mode` :2676, `Single` :395, `Stop` :343, `channel_settings_${n}` :2033, `math_settings` :2863, `measure_${n}` :617, `timebase_settings` :267, `trigger_settings` :2573, `waveform_${n}` :49.
+- `readback`: `Get_System_Beeper` :3474, `channel_settings_${n}` :2033, `math_settings` :2863, `timebase_settings` :267, `timebase_settings,channel_settings_1,channel_settings_2` :267, `trigger_settings` :2573.
+- `input_name`: `delay` :1762, `level` :2502, `mode` :799, `offset` :2437, `scale` :39, `source` :47, `state` :2031, `state_bool` :3472, `value` :212.
+- `converter`: `bool_on_off` :3473.
+- Listen names: `channel_settings_${n}/offset` :2441, `channel_settings_${n}/scale` :2377, `channel_settings_${n}/state` :2035, `math_settings/offset` :3139, `math_settings/operator` :3011, `math_settings/scale` :3075, `math_settings/state` :2865, `measure_${n}/freq` :714, `measure_${n}/vpp` :646, `measure_${n}/vrms` :680, `timebase_settings/delay` :1766, `timebase_settings/scale` :1702, `trigger_settings/level` :2575, `trigger_settings/mode` :2681, `trigger_settings/source` :2626, `waveform_${channels}/samples` :158, `waveform_${n}/samples` :72, `waveform_${n}/xincrement` :56, `waveform_${n}/xorigin` :49.
+- Placeholders: `${all_traces}` :108, `${channels}` :158, `${color}` :70, `${n}` :49.
+
+### `gui/Oscilloscope.probe.json` (241 lines)
+
+- Widget `type`: `OcaBin` :3, `OcaBlock` :12, `OcaTable` :36, `_GuiSweepStatus` :22.
+- HTTP endpoints: `/api/discovery/sweep` :27, `/api/poke` :62.
+- Bus topics: `APK.audio/Gui/CapturePoints/Oscilloscope` :40; `APK.audio/System/CapturePoints/Oscilloscope/<serial>/<terminal>` :216 (and 8 more under `APK.audio/System/CapturePoints/Oscilloscope/`); `APK.audio/System/CapturePoints/Poke` :63; `APK.audio/System/CapturePoints/Sweep` :26.
+
+| Key | First use | A reader |
+|---|---|---|
+| `command` | `gui/Oscilloscope.json:264` | `AUDIO.komand/src/models.rs:31` |
+| `converter` | `gui/Oscilloscope.json:151` | `AUDIO.komand/src/models.rs:35` |
+| `enable` | `gui/Oscilloscope.json:146` | `AUDIO.komand/src/models.rs:25` |
+| `endpoint` | `gui/Oscilloscope.probe.json:27` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/special/SweepStatus/SweepStatus.jsx:44` |
+| `input_name` | `gui/Oscilloscope.json:150` | `AUDIO.komand/src/models.rs:33` |
+| `komand_awaits` | `gui/Oscilloscope.json:158` | `ORCHESTRATOR.hunter.VISA/src/instruments/panel_template/bind_readout.rs:71` |
+| `komand_handler` | `gui/Oscilloscope.json:145` | `WEB.Frontend-Assets/SRC/FrontEnd/comMQTT/MqttProvider.jsx:82` |
+| `komand_listen` | `gui/Oscilloscope.json:49` | `ORCHESTRATOR.hunter.VISA/src/instruments/panel_template/bind_readout.rs:57` |
+| `komand_listen_transform` | `gui/Oscilloscope.json:757` | `WEB.Frontend-Assets/SRC/FrontEnd/comMQTT/useMqttState.jsx:283` |
+| `komand_nab_on_load` | `gui/Oscilloscope.json:153` | `WEB.Frontend-Assets/SRC/FrontEnd/comMQTT/useMqttState.jsx:112` |
+| `komand_readout` | `gui/Oscilloscope.json:3541` | `WEB.Frontend-Assets/SRC/FrontEnd/comMQTT/useMqttState.jsx:144` |
+| `komand_type` | `gui/Oscilloscope.json:147` | `AUDIO.komand/src/models.rs:27` |
+| `per_channel` | `gui/Oscilloscope.json:149` | `ORCHESTRATOR.hunter.VISA/src/instruments/panel_template/channels/ask_every.rs:29` |
+| `poke` | `gui/Oscilloscope.probe.json:61` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/text/OcaTable/OcaTable.jsx:168` |
+| `readback` | `gui/Oscilloscope.json:267` | `AUDIO.komand/src/models.rs:50` |
+| `refresh` | `gui/Oscilloscope.cad.json:160` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/text/OcaTable/OcaTable.jsx:196` |
+| `source` | `gui/Oscilloscope.cad.json:161` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/text/OcaTable/OcaSchematicRail.jsx:36` |
+| `stream` | `gui/Oscilloscope.probe.json:63` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/text/OcaTable/OcaTable.jsx:409` |
+| `sub_path` | `gui/Oscilloscope.json:148` | `AUDIO.komand/src/models.rs:29` |
+
+KOMAND converters are `mhz_to_hz`, `hz_to_mhz`, `khz_to_hz`, `hz_to_khz`, `v_to_mv`, `mv_to_v`, `bool_on_off`, `bool_to_int`, `bool_off_on`, `bool_1_0` (`AUDIO.komand/src/converters.rs`, `converter_power` and `apply_converter`).
+
+## Audit coverage
+
+Read (2026-12-24): `thing.json`, this page, and the parent library's Python tools, Rust crate and schemas. The 2 command table(s), the files in `gui/` and the `.scpi.json` files were analysed by script (keys, counts, values, line numbers), not read line by line; samples were read by eye. `<Model>.gui` and `api.json` files: counts and keys by script, a sample read. Not read: `README.md` (generated), `commands_tree.md`, most `SOURCES.md`, `.dxf` drawings and any spreadsheet.
